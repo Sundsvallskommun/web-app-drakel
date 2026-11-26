@@ -32,8 +32,8 @@ export const APIS = [
 ] as const;
 
 // Every upstream API is reached through the WSO2 gateway (API_BASE_URL), with the OAuth2 client-credentials token
-// from ApiTokenService — build its URLs with gatewayUrl — unless caremanagement or Templating is given a host of its
-// own (CAREMANAGEMENT_BASE_URL / TEMPLATING_BASE_URL), which is then called directly without the token.
+// from ApiTokenService — build its URLs with gatewayUrl — unless Templating is given a host of its own
+// (TEMPLATING_BASE_URL), which is then called directly without the token.
 
 export type ApiName = (typeof APIS)[number]['name'];
 

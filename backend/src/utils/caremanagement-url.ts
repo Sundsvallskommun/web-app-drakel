@@ -1,6 +1,6 @@
-import { CAREMANAGEMENT_BASE_URL, CAREMANAGEMENT_NAMESPACE, MUNICIPALITY_ID } from '@config';
+import { CAREMANAGEMENT_NAMESPACE, MUNICIPALITY_ID } from '@config';
 
-import { ownHostOrGatewayUrl } from './gateway-url';
+import { gatewayUrl } from './gateway-url';
 
 /**
  * caremanagement's type slug for ekonomiskt bistånd — the one errand type drakel handles. It is what a new errand is
@@ -8,14 +8,11 @@ import { ownHostOrGatewayUrl } from './gateway-url';
  */
 export const FINANCIAL_ASSISTANCE_TYPE_SLUG = 'financial-assistance';
 
-/**
- * caremanagement's root: its own host when CAREMANAGEMENT_BASE_URL is set (e.g. the Dokploy instance), otherwise the
- * WSO2 gateway.
- */
-const caremanagementRoot = (...parts: string[]): string => ownHostOrGatewayUrl(CAREMANAGEMENT_BASE_URL, 'caremanagement', ...parts);
+/** caremanagement's root on the WSO2 gateway: `{API_BASE_URL}/caremanagement/{version}/...` (see APIS). */
+const caremanagementRoot = (...parts: string[]): string => gatewayUrl('caremanagement', ...parts);
 
 /**
- * Builds an absolute caremanagement URL (gateway, or CAREMANAGEMENT_BASE_URL), scoped to the municipality and namespace.
+ * Builds an absolute caremanagement URL on the gateway, scoped to the municipality and namespace.
  * municipalityId and namespace are injected here so the rest of the stack — and the entire frontend — stays
  * tenant-agnostic.
  *
@@ -24,7 +21,7 @@ const caremanagementRoot = (...parts: string[]): string => ownHostOrGatewayUrl(C
 export const caremanagementUrl = (...parts: string[]): string => caremanagementRoot(MUNICIPALITY_ID, CAREMANAGEMENT_NAMESPACE, ...parts);
 
 /**
- * Builds an absolute caremanagement URL (gateway, or CAREMANAGEMENT_BASE_URL), scoped to the municipality only — for the
+ * Builds an absolute caremanagement URL on the gateway, scoped to the municipality only — for the
  * resources that belong to no namespace, e.g. a user's settings.
  *
  * @param parts Path segments appended after the municipality scope — raw, each is encoded

@@ -101,8 +101,8 @@ Config lives in `backend/.env.{NODE_ENV}.local` (currently
 - **Every upstream goes through the WSO2 API gateway** (`API_BASE_URL`, e.g.
   `api-test.sundsvall.se`) with an OAuth2 client-credentials bearer token
   (`ApiTokenService`) — caremanagement, Templating, Active Directory, Citizen and
-  Messaging alike — unless caremanagement or Templating is given a host of its own
-  (below). The subscribed APIs and their versions are listed in
+  Messaging alike — only Templating may be given a host of its own (below);
+  caremanagement is always called through the gateway (`caremanagement/1.0`). The subscribed APIs and their versions are listed in
   `backend/src/config/api-config.ts` (`APIS`); build their URLs with `gatewayUrl`, and
   caremanagement's with `caremanagementUrl`
   (`{API_BASE_URL}/caremanagement/1.0/{MUNICIPALITY_ID}/{CAREMANAGEMENT_NAMESPACE}/...`).
@@ -111,10 +111,8 @@ Config lives in `backend/.env.{NODE_ENV}.local` (currently
   The drakel application in WSO2 must subscribe to every API in `APIS`, and the
   gateway only lets through the routes of an API's *published* definition — a new
   caremanagement route needs the definition republished before it works.
-- `CAREMANAGEMENT_BASE_URL` (optional) — call caremanagement directly on its own
-  host instead, with no gateway token, e.g. the Dokploy instance
-  `https://cm.drakel.sundsvall.dev`. Unset means through the gateway.
-- `TEMPLATING_BASE_URL` (optional) — the same for Templating, e.g.
+- `TEMPLATING_BASE_URL` (optional) — call Templating directly on its own host
+  instead, with no gateway token, e.g.
   `https://templating.drakel.sundsvall.dev`, where drakel's mallar and
   beslutsformuleringar live. Unset means the gateway's Templating (`templating/2.1`).
 - **The BFF never talks to Lifecare itself.** caremanagement owns the Lifecare

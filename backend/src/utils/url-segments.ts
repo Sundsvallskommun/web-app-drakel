@@ -39,7 +39,7 @@ const withoutTrailingSlashes = (base: string): string => {
  * from parts. The base is trusted configuration and used as it is (bar trailing slashes); every segment is encoded and
  * checked with {@link encodePathSegment}, so callers pass raw values and must not encode them themselves.
  *
- * @param base A configured base URL, e.g. API_BASE_URL or CAREMANAGEMENT_BASE_URL
+ * @param base A configured base URL, e.g. API_BASE_URL or TEMPLATING_BASE_URL
  * @param segments Path segments after the base, raw
  */
 export const joinUrlSegments = (base: string, ...segments: string[]): string =>

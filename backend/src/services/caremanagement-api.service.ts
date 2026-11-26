@@ -1,4 +1,3 @@
-import { CAREMANAGEMENT_BASE_URL } from '@config';
 import { AttachmentFile } from '@interfaces/file.interface';
 import { gatewayAuthorization } from '@services/api-token.service';
 import { caremanagementError } from '@utils/caremanagement-error';
@@ -15,13 +14,11 @@ import UpstreamApiService from './upstream-api.service';
 const NO_CONTENT = 204;
 
 /**
- * The headers every caremanagement call carries: the gateway's bearer token — unless caremanagement has a host of its
- * own — and the acting handläggare (X-Sent-By) so caremanagement attributes its per-errand event log to a real user
+ * The headers every caremanagement call carries: the gateway's bearer token and the acting handläggare (X-Sent-By) so caremanagement attributes its per-errand event log to a real user
  * (adAccount). The handläggare is absent when the request has no authenticated user (the actor is then logged null).
  */
 const caremanagementHeaders = async (): Promise<Record<string, string>> => ({
-  // A caremanagement host called directly (CAREMANAGEMENT_BASE_URL, e.g. Dokploy) takes no gateway token.
-  ...(CAREMANAGEMENT_BASE_URL ? {} : await gatewayAuthorization()),
+  ...(await gatewayAuthorization()),
   ...sentByHeaders(),
 });
 
@@ -33,8 +30,7 @@ interface MultipartRequest {
 }
 
 /**
- * Transport for the caremanagement API — through the WSO2 gateway, or directly on CAREMANAGEMENT_BASE_URL when that
- * is set. Callers pass the absolute URL built by {@link caremanagementUrl}; it is used verbatim. Unlike
+ * Transport for the caremanagement API, through the WSO2 gateway. Callers pass the absolute URL built by {@link caremanagementUrl}; it is used verbatim. Unlike
  * {@link ApiService} it keeps caremanagement's own refusals (status and reason) intact — see caremanagementError.
  */
 class CaremanagementApiService extends UpstreamApiService {
